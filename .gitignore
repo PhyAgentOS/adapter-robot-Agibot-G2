@@ -1,0 +1,32 @@
+# Dora / runtime generated outputs
+out/
+**/out/
+logs/
+**/logs/
+*.mcap
+.DS_Store
+MUJOCO_LOG.TXT
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Runtime & GDK logs
+*.log
+*.INFO
+python3.10.log.*
+
+# Local acceptance outputs & site-specific robot config
+validation_output/*
+!validation_output/README.md
+config/*.yaml
+!config/*.example.yaml
+!config/*.yaml.example
+!config/hardware_manifest.yaml

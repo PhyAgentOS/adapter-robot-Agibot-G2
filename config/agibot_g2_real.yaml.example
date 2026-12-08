@@ -1,0 +1,47 @@
+# Agibot G2 真机节点配置示例（Forge 2.x / Dora 1.x）
+# 复制为 config/agibot_g2_node.yaml 后按现场环境修改。
+# 首次上机务必保持 output_enabled: false 先验证只读状态！
+
+backend: bridge           # bridge（推荐，py3.12 -> G2 py3.10 GDK 桥）| direct | mock
+bridge_host: 127.0.0.1    # 若在外部宿主机跑 Dora，改为机器人 IP（如 192.168.12.135）
+bridge_port: 19850
+timeout_sec: 2.0
+
+is_follower: true
+debug: false
+
+# ── 安全闸门（默认全关，避免误触发运动）──────────────────────────────────
+output_enabled: false          # 改为 true 才会下发关节/夹爪指令
+chassis_output_enabled: false  # 改为 true 才会下发底盘 LocomotionCommand
+enable_low_latency: false      # 严禁随意设为 true（true 会绕过 GDK 内置碰撞保护）
+
+# ── 安全范围与耦合约束（三层防护第 1 层）──────────────────────────────────
+safety_profile: safe           # safe（推荐：收紧软限位 + 智元耦合约束 + 躯干倾角保护）| urdf_full（仅极限验收）
+enforce_coupled_bounds: true   # 启用机载 general_coupled_bound 的 18 条腰/腕线性耦合不等式
+max_torso_pitch_rad: 0.30      # 腰部总俯仰角 |q1 + q2 + q3| 上限（约 ±17°，防前倾/后仰翻倒）
+# 如需针对单个关节进一步收紧限位（必须严格位于 URDF 硬件限位内）：
+# soft_limits:
+#   idx05_body_joint5: [-0.8, 0.8]
+#   idx11_head_joint1: [-0.9, 0.9]
+
+# ── 控制模式与限幅 ────────────────────────────────────────────────────────
+control_mode: joint_servo      # joint_servo | parts_servo | joint_request
+control_period_sec: 0.02       # 伺服周期（s），建议 0.012..0.025
+max_step_rad: 0.05             # 单次指令允许的最大关节步进（rad），超限按策略限幅或拒绝
+step_guard_mode: clamp         # clamp（平滑限幅）| reject（直接报错拒收）
+joint_request_velocity: 0.25   # joint_request 模式下的默认关节速度（rad/s）
+require_safety_gate: true      # 每次下发前检查 estop / 报错 / 碰撞对
+
+# 底盘平面速度安全上限（仅 chassis_output_enabled: true 时生效）
+max_linear_x: 0.30             # m/s
+max_linear_y: 0.20             # m/s
+max_angular_z: 0.50            # rad/s
+
+# 启用控制的关节分组（默认包含 24 个主动执行器，也可按需裁剪如仅双臂）
+enabled_groups:
+  - waist
+  - head
+  - left_arm
+  - right_arm
+  - left_gripper
+  - right_gripper

@@ -1,0 +1,79 @@
+# Verified Hardware Manifest — Agibot G2A (192.168.12.135)
+# Collected read-only from /data/version/*, /data/parameters/*, and live agibot_gdk 3.2.3.
+
+robot:
+  vendor: agibot
+  model: G2A
+  aid: G2A0005C501070
+  customer: genie
+  app_version: genie_g02_rb_2.3.1_08d6aced_2026-06-02-11-33-10_r1.tar.gz
+  gdk_version: "3.2.3"
+  gdk_commit: "1802ca1"
+  os_kernel: "Linux G2 5.10.220-rt112 PREEMPT_RT aarch64"
+  gdk_python_abi: "cpython-310-aarch64-linux-gnu"
+  authoritative_urdf: "/home/agi/app/share/genie_robot_description/urdf/G2_t2v2_crsB/G2_t2v2_crsB_omnipicker.urdf"
+
+modules:
+  body:
+    model: t2v2
+    waist_dof: 5
+    waist_motors:
+      - { producer: JXZN, model: ZY_R120MAX, count: 2 }
+      - { producer: JXZN, model: ZY_R120, count: 3 }
+    head_dof: 3
+    head_motors:
+      - { producer: JXZN, model: ZY_R48, count: 3 }
+  arms:
+    name: crsB
+    producer: rokae
+    model: crs
+    reducer: harmonic
+    dof_per_arm: 7
+    left_serial: X600TW02276
+    right_serial: X600TW02147
+    left_calibration_date: "2026-04-27"
+    right_calibration_date: "2026-04-24"
+  end_effectors:
+    left:
+      type: gripper
+      producer: zhiyuan
+      model: omnipicker
+      active_joint: idx31_gripper_l_inner_joint1
+      range_rad: [-0.7853981633974483, 0.0]
+      measured_open_rad: -0.7843
+      measured_closed_rad: 0.0
+      mimic_joint_count: 7
+    right:
+      type: gripper
+      producer: zhiyuan
+      model: omnipicker
+      active_joint: idx71_gripper_r_inner_joint1
+      range_rad: [-0.7853981633974483, 0.0]
+      measured_open_rad: -0.7836
+      measured_closed_rad: 0.0
+      mimic_joint_count: 7
+  chassis:
+    producer: linkhou
+    model: Four-wheel-steering
+    hardware_version: "3.0.1"
+    software_version: "0.1.9"
+    left_and_right_wheel_dis_m: 0.23
+    front_and_back_wheel_dis_m: 0.21795
+    wheel_radius_m: 0.07
+    encoder_num: 16384
+    gdk_control_api: "agibot_gdk.Pnc.move_chassis(Twist)"
+
+sensors:
+  cameras:
+    head_front_rgb: { gdk_type: kHeadColor, width: 640, height: 400, sn: CPBJ363000YN }
+    head_front_depth: { gdk_type: kHeadDepth, sn: CPBJ363000YN }
+    head_left_stereo: { gdk_type: kHeadStereoLeft, width: 1920, height: 1536, sn: H120UA-D60-I04040867 }
+    head_right_stereo: { gdk_type: kHeadStereoRight, width: 1920, height: 1536, sn: H120UA-D60-I04040867 }
+    head_left_fisheye: { gdk_type: kHeadLeftFisheye, width: 1920, height: 1536, sn: JA1262378 }
+    head_right_fisheye: { gdk_type: kHeadRightFisheye, width: 1920, height: 1536, sn: JA1262772 }
+    head_back_fisheye: { gdk_type: kHeadBackFisheye, width: 1920, height: 1536, sn: JA1262335 }
+    hand_left_rgb: { gdk_type: kHandLeftColor, width: 1280, height: 1056, sn: FD6471140000e024 }
+    hand_right_rgb: { gdk_type: kHandRightColor, width: 1280, height: 1056, sn: FD63711400002ff7 }
+  lidars: [chassis_front_lidar, chassis_back_lidar]
+  imu: [chassis_imu]
+  ultrasound_count: 8

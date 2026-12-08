@@ -1,0 +1,15 @@
+# 无硬件 Dora 单节点测试：agibot_g2 (mock) -> state_echo_sink
+nodes:
+  - id: agibot_g2
+    path: ../../src/robots_agibot_g2/main.py
+    inputs:
+      tick: dora/timer/millis/100
+    outputs:
+      - state
+    args: run --config ../../config/agibot_g2_mock.yaml.example
+
+  - id: state_echo_sink
+    path: state_echo_sink.py
+    inputs:
+      state: agibot_g2/state
+    args: --max-frames 10

@@ -1,0 +1,20 @@
+# Dora 单节点动作订阅测试：action_test_source -> agibot_g2 (mock) -> state 闭环
+# 真机测试时请将 --config 替换为 ../../config/agibot_g2_node.yaml（先确认 SAFETY.md）
+nodes:
+  - id: agibot_g2
+    path: ../../src/robots_agibot_g2/main.py
+    inputs:
+      tick: dora/timer/millis/50
+      action: action_test_source/action
+    outputs:
+      - state
+    args: run --config ../../config/agibot_g2_mock.yaml.example
+
+  - id: action_test_source
+    path: action_test_source.py
+    inputs:
+      tick: dora/timer/millis/100
+      state: agibot_g2/state
+    outputs:
+      - action
+    args: --joint idx11_head_joint1 --amplitude 0.15 --max-steps 30

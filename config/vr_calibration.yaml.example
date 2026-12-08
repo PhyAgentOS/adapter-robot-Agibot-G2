@@ -1,0 +1,65 @@
+# Agibot G2 (G2_t2v2_crsB + OmniPicker) VR / 同构标定参数
+# 左右臂 MDH 参数直接提取自本机出厂标定文件：
+#   /data/parameters/hardware/left_arm_dh_params.yaml  (ROKAE_A SN: X600TW02276, 2026-04-27)
+#   /data/parameters/hardware/right_arm_dh_params.yaml (ROKAE_A SN: X600TW02147, 2026-04-24)
+# 单位约定：alpha / theta_offset 为度（deg），a / d 为毫米（mm），与原厂 YAML 保持一致。
+
+robot: agibot_g2_t2v2_crsB_omnipicker
+aid: G2A0005C501070
+
+mdh:
+  unit_angle: degrees
+  unit_length: millimeters
+  left_arm:
+    serial_number: X600TW02276
+    calibration_date: "2026-04-27"
+    links: [Link1, Link2, Link3, Link4, Link5, Link6, Link7, Link8]
+    alpha:        [0.0, -90.017905, 90.203861, -90.125436, 89.959561, -90.048228, -90.0, 90.0]
+    a:            [0.0, -0.576923,  0.054206,  10.55333,   -11.553539, -0.329653, 0.0,   0.0]
+    d:            [174.5, -0.056421, 332.447735, -0.056289, 278.413308, -0.615372, 0.0,  90.0]
+    theta_offset: [0.0, 0.228304,   0.629963,  0.000295,   -0.458528, -89.260644, 90.0,  90.0]
+  right_arm:
+    serial_number: X600TW02147
+    calibration_date: "2026-04-24"
+    links: [Link1, Link2, Link3, Link4, Link5, Link6, Link7, Link8]
+    alpha:        [0.0, -89.9727, 90.0318, -89.8542, 90.0863, -89.8049, -90.0, 90.0]
+    a:            [0.0, -0.1668,  -0.111,  10.3891,  -10.3392, 0.0526,  0.0,   0.0]
+    d:            [174.5, 0.0197, 332.3815, 0.0196,  278.4444, -0.2281, 0.0,   90.0]
+    theta_offset: [0.0, 0.0647,   1.0355,  0.7774,   -0.1597, -90.3045, 90.0,  90.0]
+
+# 手柄/头显坐标系到机器人 base_link 的旋转映射（待现场 VR 标定后更新）
+rotation_controller_to_base:
+  format: matrix3x3
+  value:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  calibrated: false
+
+# 平移位移缩放（待现场 VR 标定后更新）
+scale:
+  translation: 1.0
+  calibrated: false
+
+# OmniPicker 夹爪契约（弧度：0.0 闭合，-pi/4 张开）
+gripper:
+  unit: radians
+  closed: 0.0
+  open: -0.7853981633974483
+  measured_open_left: -0.784289
+  measured_open_right: -0.783578
+
+# 末端工具外参：从 arm_{l,r}_end_link 到 OmniPicker 夹持中心（参考 URDF gripper_*_center_joint: 0.14308 m）
+t_ee:
+  left:
+    translation_m: [0.0, 0.0, 0.14308]
+    rotation_wxyz: [1.0, 0.0, 0.0, 0.0]
+  right:
+    translation_m: [0.0, 0.0, 0.14308]
+    rotation_wxyz: [1.0, 0.0, 0.0, 0.0]
+  calibrated: false
+
+meta:
+  calibrated_at: "2026-04-27 (factory MDH only; VR rotation/scale/t_ee pending)"
+  operator: ""
+  notes: "MDH 来源：机载 /data/parameters/hardware/{left,right}_arm_dh_params.yaml；VR 参数需真机与仿真联合标定。"

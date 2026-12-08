@@ -1,0 +1,54 @@
+[project]
+name = "robots-agibot-g2"
+version = "2.0.0"
+description = "Agibot G2 (G2_t2v2_crsB + OmniPicker) Forge robot driver and Dora node"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "PhyAgentOS Contributors" }]
+maintainers = [{ name = "PhyAgentOS Contributors" }]
+keywords = ["robot", "agibot", "g2", "gdk", "dora", "forge", "robotics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "dora-rs>=1.0.1,<2",
+    "forge-common>=2.1.0,<3",
+    "forge-msgs>=2.1.0,<3",
+    "forge-robot>=2.0.0,<3",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/PhyAgentOS/adapter-robot-Agibot-G2"
+Documentation = "https://github.com/PhyAgentOS/adapter-robot-Agibot-G2#readme"
+Repository = "https://github.com/PhyAgentOS/adapter-robot-Agibot-G2.git"
+Issues = "https://github.com/PhyAgentOS/adapter-robot-Agibot-G2/issues"
+
+[project.scripts]
+robots-agibot-g2 = "robots_agibot_g2.main:main"
+robots_agibot_g2 = "robots_agibot_g2.main:main"
+
+[project.optional-dependencies]
+test = ["mujoco>=3.3.0", "pytest>=8.0"]
+pyinstaller = ["pyinstaller>=6.0"]
+
+[build-system]
+requires = ["uv_build>=0.8.17,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "robots_agibot_g2"
+module-root = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
