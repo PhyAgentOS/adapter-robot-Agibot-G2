@@ -1,0 +1,19 @@
+# Dora 末端执行器测试：左右 OmniPicker 夹爪开合（0.0 rad 闭合 <-> -0.7854 rad 全开）
+nodes:
+  - id: agibot_g2
+    path: ../../src/robots_agibot_g2/main.py
+    inputs:
+      tick: dora/timer/millis/50
+      action: gripper_test_source/action
+    outputs:
+      - state
+    args: run --config ../../config/agibot_g2_mock.yaml.example
+
+  - id: gripper_test_source
+    path: gripper_test_source.py
+    inputs:
+      tick: dora/timer/millis/1000
+      state: agibot_g2/state
+    outputs:
+      - action
+    args: --cycles 4

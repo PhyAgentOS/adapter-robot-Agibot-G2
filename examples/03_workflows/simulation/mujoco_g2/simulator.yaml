@@ -1,0 +1,96 @@
+# MuJoCo 节点配置：Agibot G2 (G2_t2v2_crsB + OmniPicker)
+# 24 个主动执行器顺序与 src/robots_agibot_g2/config.py 及 assets/mjcf/g2_mujoco/G2.xml 严格一致。
+
+model_path: ../../../../assets/mjcf/g2_mujoco/scene.xml
+control_hz: 50
+image_format: raw
+
+image_forward:
+  item_1/head_front_rgb: { output: "image/head", fps: 30, width: 640, height: 400 }
+  item_1/hand_left_rgb: { output: "image/wrist_left", fps: 30, width: 640, height: 480 }
+  item_1/hand_right_rgb: { output: "image/wrist_right", fps: 30, width: 640, height: 480 }
+
+joints:
+  # Waist (5)
+  - { name: idx01_body_joint1, mode: position, unit: radians }
+  - { name: idx02_body_joint2, mode: position, unit: radians }
+  - { name: idx03_body_joint3, mode: position, unit: radians }
+  - { name: idx04_body_joint4, mode: position, unit: radians }
+  - { name: idx05_body_joint5, mode: position, unit: radians }
+  # Head (3)
+  - { name: idx11_head_joint1, mode: position, unit: radians }
+  - { name: idx12_head_joint2, mode: position, unit: radians }
+  - { name: idx13_head_joint3, mode: position, unit: radians }
+  # Left arm (7)
+  - { name: idx21_arm_l_joint1, mode: position, unit: radians }
+  - { name: idx22_arm_l_joint2, mode: position, unit: radians }
+  - { name: idx23_arm_l_joint3, mode: position, unit: radians }
+  - { name: idx24_arm_l_joint4, mode: position, unit: radians }
+  - { name: idx25_arm_l_joint5, mode: position, unit: radians }
+  - { name: idx26_arm_l_joint6, mode: position, unit: radians }
+  - { name: idx27_arm_l_joint7, mode: position, unit: radians }
+  # Right arm (7)
+  - { name: idx61_arm_r_joint1, mode: position, unit: radians }
+  - { name: idx62_arm_r_joint2, mode: position, unit: radians }
+  - { name: idx63_arm_r_joint3, mode: position, unit: radians }
+  - { name: idx64_arm_r_joint4, mode: position, unit: radians }
+  - { name: idx65_arm_r_joint5, mode: position, unit: radians }
+  - { name: idx66_arm_r_joint6, mode: position, unit: radians }
+  - { name: idx67_arm_r_joint7, mode: position, unit: radians }
+  # OmniPicker grippers (2 active revolute joints; 7 mimic joints each via MJCF equality)
+  - { name: idx31_gripper_l_inner_joint1, mode: position, unit: radians }
+  - { name: idx71_gripper_r_inner_joint1, mode: position, unit: radians }
+
+robots:
+  - id: robot_0
+    prefix: item_1/
+    actuator_order:
+      - idx01_body_joint1
+      - idx02_body_joint2
+      - idx03_body_joint3
+      - idx04_body_joint4
+      - idx05_body_joint5
+      - idx11_head_joint1
+      - idx12_head_joint2
+      - idx13_head_joint3
+      - idx21_arm_l_joint1
+      - idx22_arm_l_joint2
+      - idx23_arm_l_joint3
+      - idx24_arm_l_joint4
+      - idx25_arm_l_joint5
+      - idx26_arm_l_joint6
+      - idx27_arm_l_joint7
+      - idx61_arm_r_joint1
+      - idx62_arm_r_joint2
+      - idx63_arm_r_joint3
+      - idx64_arm_r_joint4
+      - idx65_arm_r_joint5
+      - idx66_arm_r_joint6
+      - idx67_arm_r_joint7
+      - idx31_gripper_l_inner_joint1
+      - idx71_gripper_r_inner_joint1
+    joint_to_actuator:
+      idx01_body_joint1: idx01_body_joint1
+      idx02_body_joint2: idx02_body_joint2
+      idx03_body_joint3: idx03_body_joint3
+      idx04_body_joint4: idx04_body_joint4
+      idx05_body_joint5: idx05_body_joint5
+      idx11_head_joint1: idx11_head_joint1
+      idx12_head_joint2: idx12_head_joint2
+      idx13_head_joint3: idx13_head_joint3
+      idx21_arm_l_joint1: idx21_arm_l_joint1
+      idx22_arm_l_joint2: idx22_arm_l_joint2
+      idx23_arm_l_joint3: idx23_arm_l_joint3
+      idx24_arm_l_joint4: idx24_arm_l_joint4
+      idx25_arm_l_joint5: idx25_arm_l_joint5
+      idx26_arm_l_joint6: idx26_arm_l_joint6
+      idx27_arm_l_joint7: idx27_arm_l_joint7
+      idx61_arm_r_joint1: idx61_arm_r_joint1
+      idx62_arm_r_joint2: idx62_arm_r_joint2
+      idx63_arm_r_joint3: idx63_arm_r_joint3
+      idx64_arm_r_joint4: idx64_arm_r_joint4
+      idx65_arm_r_joint5: idx65_arm_r_joint5
+      idx66_arm_r_joint6: idx66_arm_r_joint6
+      idx67_arm_r_joint7: idx67_arm_r_joint7
+      idx31_gripper_l_inner_joint1: idx31_gripper_l_inner_joint1
+      idx71_gripper_r_inner_joint1: idx71_gripper_r_inner_joint1

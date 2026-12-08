@@ -1,0 +1,31 @@
+# 同构控制 — 仿真验证工作流（主端状态 -> MuJoCo G2 从端仿真）
+# 运行：cd examples/03_workflows/homomorphic_control
+#       dora build dataflow_sim.yaml --uv && dora run dataflow_sim.yaml --uv
+
+nodes:
+  - id: agibot_g2_master
+    path: ../../../src/robots_agibot_g2/main.py
+    inputs:
+      tick: dora/timer/millis/20
+    outputs:
+      - state
+    args: run --config ../../../config/agibot_g2_real.yaml.example
+
+  - id: mujoco
+    path: ${FORGE_RUNTIME_ROOT}/packages/nodes/simulators/mujoco/main.py
+    inputs:
+      tick: dora/timer/millis/20
+      robot_0/master_state: agibot_g2_master/state
+    outputs:
+      - proprio_state
+      - image/head
+      - image/wrist_left
+      - image/wrist_right
+    args: --config ../simulation/mujoco_g2/simulator.yaml
+
+  - id: image_viewer
+    path: ${FORGE_RUNTIME_BIN}/image_viewer
+    inputs:
+      image/head: mujoco/image/head
+      image/wrist_left: mujoco/image/wrist_left
+      image/wrist_right: mujoco/image/wrist_right

@@ -1,0 +1,23 @@
+# Agibot G2 离线 Mock 配置（无需真机 / GDK，用于单测与 Dora 冒烟测试）
+
+backend: mock
+is_follower: true
+debug: true
+
+output_enabled: true
+chassis_output_enabled: true
+enable_low_latency: false
+
+safety_profile: safe
+enforce_coupled_bounds: true
+max_torso_pitch_rad: 0.30
+
+control_mode: joint_servo
+control_period_sec: 0.02
+max_step_rad: 0.5
+step_guard_mode: clamp
+require_safety_gate: false
+
+max_linear_x: 0.5
+max_linear_y: 0.3
+max_angular_z: 0.8

@@ -1,0 +1,22 @@
+# Dora 相机 topic 链路测试（仿真数据源：MuJoCo 发布头/左腕/右腕 3 路 RGB -> camera_echo_sink）
+# 前置：设置 FORGE_RUNTIME_ROOT 指向 forge-runtime 仓库
+# 真机环境可将 mujoco 节点替换为独立 Forge Camera Adapter 节点，保持同样 topic 名称。
+nodes:
+  - id: mujoco
+    path: ${FORGE_RUNTIME_ROOT}/packages/nodes/simulators/mujoco/main.py
+    inputs:
+      tick: dora/timer/millis/33
+    outputs:
+      - proprio_state
+      - image/head
+      - image/wrist_left
+      - image/wrist_right
+    args: --config ../03_workflows/simulation/mujoco_g2/simulator.yaml
+
+  - id: camera_echo_sink
+    path: camera_echo_sink.py
+    inputs:
+      image/head: mujoco/image/head
+      image/wrist_left: mujoco/image/wrist_left
+      image/wrist_right: mujoco/image/wrist_right
+    args: --max-frames 15

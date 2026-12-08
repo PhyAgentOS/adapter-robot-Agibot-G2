@@ -1,0 +1,50 @@
+# VR 遥操 — 仿真验证工作流（vr_teleop -> task_robot -> mujoco G2）
+# 标定参数模板：../../../config/vr_calibration.yaml.example（含出厂 ROKAE 双臂 MDH）
+# 运行：cd examples/03_workflows/vr_teleoperation
+#       dora build dataflow_sim.yaml --uv && dora run dataflow_sim.yaml --uv
+
+nodes:
+  - id: vr_teleop
+    path: ${FORGE_RUNTIME_ROOT}/packages/nodes/teleop/vr_teleop/main.py
+    inputs:
+      tick: dora/timer/millis/20
+      proprio_state: task_robot/proprio_state
+    outputs:
+      - action
+    args: --config ../../../config/vr_calibration.yaml.example
+
+  - id: task_robot
+    path: ${FORGE_RUNTIME_ROOT}/packages/nodes/task_robot/main.py
+    inputs:
+      tick: dora/timer/millis/20
+      action: vr_teleop/action
+      proprio_state: mujoco/proprio_state
+      image/head: mujoco/image/head
+      image/wrist_left: mujoco/image/wrist_left
+      image/wrist_right: mujoco/image/wrist_right
+    outputs:
+      - action
+      - proprio_state
+      - image/head
+      - image/wrist_left
+      - image/wrist_right
+    args: --config ../simulation/mujoco_g2/task_robot.yaml
+
+  - id: mujoco
+    path: ${FORGE_RUNTIME_ROOT}/packages/nodes/simulators/mujoco/main.py
+    inputs:
+      tick: dora/timer/millis/20
+      action: task_robot/action
+    outputs:
+      - proprio_state
+      - image/head
+      - image/wrist_left
+      - image/wrist_right
+    args: --config ../simulation/mujoco_g2/simulator.yaml
+
+  - id: image_viewer
+    path: ${FORGE_RUNTIME_BIN}/image_viewer
+    inputs:
+      image/head: task_robot/image/head
+      image/wrist_left: task_robot/image/wrist_left
+      image/wrist_right: task_robot/image/wrist_right

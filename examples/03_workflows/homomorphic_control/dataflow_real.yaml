@@ -1,0 +1,22 @@
+# 同构控制 — 真机主从工作流（主端 JointState -> G2 从端 master_state，经三层安全防护执行）
+# 警告：上机前必须先通过 dataflow_sim.yaml 仿真一致性验收，并确认从端配置已启用 safety_profile: safe！
+# 运行：cd examples/03_workflows/homomorphic_control
+#       dora build dataflow_real.yaml --uv && dora run dataflow_real.yaml --uv
+
+nodes:
+  - id: agibot_g2_master
+    path: ../../../src/robots_agibot_g2/main.py
+    inputs:
+      tick: dora/timer/millis/20
+    outputs:
+      - state
+    args: run --config ../../../config/agibot_g2_master.yaml
+
+  - id: agibot_g2_follower
+    path: ../../../src/robots_agibot_g2/main.py
+    inputs:
+      tick: dora/timer/millis/20
+      master_state: agibot_g2_master/state
+    outputs:
+      - state
+    args: run --config ../../../config/agibot_g2_node.yaml

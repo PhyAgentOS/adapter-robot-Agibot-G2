@@ -1,0 +1,35 @@
+# VR 遥操 — 真机工作流（vr_teleop -> task_robot -> agibot_g2 真机节点）
+# 警告：必须先通过 dataflow_sim.yaml 确认手柄前后/左右/上下与末端方向、缩放、夹爪方向一致，
+#       并将实测标定好的 rotation/scale/t_ee 写入 config/vr_calibration.yaml！
+# 运行：cd examples/03_workflows/vr_teleoperation
+#       dora build dataflow_real.yaml --uv && dora run dataflow_real.yaml --uv
+
+nodes:
+  - id: vr_teleop
+    path: ${FORGE_RUNTIME_ROOT}/packages/nodes/teleop/vr_teleop/main.py
+    inputs:
+      tick: dora/timer/millis/20
+      proprio_state: task_robot/proprio_state
+    outputs:
+      - action
+    args: --config ../../../config/vr_calibration.yaml
+
+  - id: task_robot
+    path: ${FORGE_RUNTIME_ROOT}/packages/nodes/task_robot/main.py
+    inputs:
+      tick: dora/timer/millis/20
+      action: vr_teleop/action
+      proprio_state: agibot_g2/state
+    outputs:
+      - action
+      - proprio_state
+    args: --config ../simulation/mujoco_g2/task_robot.yaml
+
+  - id: agibot_g2
+    path: ../../../src/robots_agibot_g2/main.py
+    inputs:
+      tick: dora/timer/millis/20
+      action: task_robot/action
+    outputs:
+      - state
+    args: run --config ../../../config/agibot_g2_node.yaml
